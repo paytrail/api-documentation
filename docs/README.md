@@ -1181,16 +1181,28 @@ Example
 
 General API HTTP status codes and what to expect of them.
 
-| Code | Text                 | Description                                                                 |
-| ---- | -------------------- | --------------------------------------------------------------------------- |
-| 200  | OK                   | Everything worked as expected.                                              |
-| 201  | Created              | A payment/refund was created successfully.                                  |
-| 400  | Bad Request          | The request was unacceptable, probably due to missing a required parameter. |
-| 401  | Unauthorized         | HMAC calculation failed or Merchant has no access to this feature.          |
-| 404  | Not Found            | The requested resource doesn't exist.                                       |
-| 422  | Unprocessable Entity | The requested method is not supported.                                      |
+| Code | Text                 | Description |
+| ---- | -------------------- | ----------- |
+| 200  | OK                   | The request succeeded, e.g. when fetching a payment, payment methods, settlements or reports. |
+| 201  | Created              | A payment, refund, token payment or authorization hold was created successfully. |
+| 202  | Accepted             | The request was accepted, but the result is not final yet. The final result is sent to the callback URL. |
+| 400  | Bad Request          | The request was invalid, e.g. it does not match the schema, amounts do not add up or the payment cannot be refunded. For token payments, the response also contains `acquirerResponseCode` and `acquirerResponseCodeDescription`. |
+| 401  | Unauthorized         | HMAC validation failed or the merchant has no access to this feature. |
+| 403  | Forbidden            | The merchant account or the requested feature is not active. For CIT token payments and Klarna, `403` can also mean that the customer must complete an extra step: redirect the customer to the `threeDSecureUrl` or `stepUpUrl` in the response. |
+| 404  | Not Found            | The requested resource, e.g. a payment, settlement or sub-merchant, does not exist. |
+| 412  | Precondition Failed  | A required header is missing or does not match the request, e.g. `checkout-tokenization-id`. |
+| 422  | Unprocessable Entity | The request was valid, but could not be processed, e.g. the card token was not found or the provider does not support the operation. |
 
-For a full list of HTTP responses and error messages, see [HTTP responses](/examples?id=http-responses) on the Examples page.
+Error responses contain a `message` field with more detailed information about what went wrong:
+
+```json
+{
+  "status": "error",
+  "message": "Refund amount exceeds the remaining refund balance"
+}
+```
+
+!> Error messages may change over time, so handle errors based on the HTTP status code and use the message only for logging and troubleshooting.
 
 ## Payloads
 
