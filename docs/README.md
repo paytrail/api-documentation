@@ -6,6 +6,31 @@ OpenAPI 3 specification for the API is also [available for download](paytrail-ap
 
 ?> If you have any feedback regarding how we could improve the documentation, [please file an issue on Github](https://github.com/paytrail/api-documentation/issues). You can also ask for support by opening an issue on GitHub. Thank you!
 
+## SDKs
+
+Official Paytrail SDKs handle request signing, signature validation and the API models for you. Using an SDK is the fastest way to integrate with the Payment API.
+
+Each repository contains installation instructions and usage examples.
+
+| Language                | Repository                                                                     | Install                                         |
+| ----------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------- |
+| JavaScript / TypeScript | [paytrail/paytrail-js-sdk](https://github.com/paytrail/paytrail-js-sdk)         | `npm install @paytrail/paytrail-js-sdk`         |
+| PHP                     | [paytrail/paytrail-php-sdk](https://github.com/paytrail/paytrail-php-sdk)       | `composer require paytrail/paytrail-php-sdk`    |
+| .NET                    | [paytrail/paytrail-dotnet-sdk](https://github.com/paytrail/paytrail-dotnet-sdk) | `dotnet add package Paytrail-dotnet-sdk`        |
+
+## Plugins
+
+Paytrail plugins for the most common e-commerce platforms. If your store runs on one of these, use the plugin instead of building an integration against the API.
+
+| Platform                   | Plugin                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Shopify                    | [Setting up Paytrail in Shopify](https://support.paytrail.com/hc/en-us/articles/4420180782609-Setting-up-Paytrail-in-the-Shopify-platform) |
+| WooCommerce                | [Paytrail for WooCommerce](https://wordpress.org/plugins/paytrail-for-woocommerce/)                                            |
+| Adobe Commerce (Magento 2) | [Paytrail for Adobe Commerce](https://commercemarketplace.adobe.com/paytrail-paytrail-for-adobe-commerce.html)                 |
+| PrestaShop                 | [Paytrail for PrestaShop](https://addons.prestashop.com/en/payment-card-wallet/93859-paytrail.html)                            |
+
+For other compatible e-commerce platforms, see [Compatible platforms](https://www.paytrail.com/en/compatible-platforms).
+
 ## API endpoint
 
 API endpoint is `services.paytrail.com`.
