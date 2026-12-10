@@ -6,6 +6,31 @@ OpenAPI 3 specification for the API is also [available for download](paytrail-ap
 
 ?> If you have any feedback regarding how we could improve the documentation, [please file an issue on Github](https://github.com/paytrail/api-documentation/issues). You can also ask for support by opening an issue on GitHub. Thank you!
 
+## SDKs
+
+Official Paytrail SDKs handle request signing, signature validation and the API models for you. Using an SDK is the fastest way to integrate with the Payment API.
+
+Each repository contains installation instructions and usage examples.
+
+| Language                | Repository                                                                     | Install                                         |
+| ----------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------- |
+| JavaScript / TypeScript | [paytrail/paytrail-js-sdk](https://github.com/paytrail/paytrail-js-sdk)         | `npm install @paytrail/paytrail-js-sdk`         |
+| PHP                     | [paytrail/paytrail-php-sdk](https://github.com/paytrail/paytrail-php-sdk)       | `composer require paytrail/paytrail-php-sdk`    |
+| .NET                    | [paytrail/paytrail-dotnet-sdk](https://github.com/paytrail/paytrail-dotnet-sdk) | `dotnet add package Paytrail-dotnet-sdk`        |
+
+## Plugins
+
+Paytrail plugins for the most common e-commerce platforms. If your store runs on one of these, use the plugin instead of building an integration against the API.
+
+| Platform                   | Plugin                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Shopify                    | [Setting up Paytrail in Shopify](https://support.paytrail.com/hc/en-us/articles/4420180782609-Setting-up-Paytrail-in-the-Shopify-platform) |
+| WooCommerce                | [Paytrail for WooCommerce](https://wordpress.org/plugins/paytrail-for-woocommerce/)                                            |
+| Adobe Commerce (Magento 2) | [Paytrail for Adobe Commerce](https://commercemarketplace.adobe.com/paytrail-paytrail-for-adobe-commerce.html)                 |
+| PrestaShop                 | [Paytrail for PrestaShop](https://addons.prestashop.com/en/payment-card-wallet/93859-paytrail.html)                            |
+
+For other compatible e-commerce platforms, see [Compatible platforms](https://www.paytrail.com/en/compatible-platforms).
+
 ## API endpoint
 
 API endpoint is `services.paytrail.com`.
@@ -112,6 +137,7 @@ Once the payment has been completed the client browser will return to the mercha
 [List providers](#list-providers) endpoint can be used to receive available payment methods without opening a new payment.
 
 #### Request
+
 
 See all available fields from [create payment request body section](#create-payment).
 
@@ -242,7 +268,7 @@ The currently possible payment statuses are:
 
 Get transaction info. Payments are reported primarily via callbacks, and implementations should mainly rely on receiving the info via them. All received payments will be eventually reported.
 
-<b>Note!</b> The transaction id needs to be sent on checkout-transaction-id header as well.
+!> <b>Note!</b> The transaction id needs to be sent on `checkout-transaction-id` header as well.
 
 #### Response
 
@@ -277,6 +303,8 @@ See [example response](/examples#get) from examples tab.
 `HTTP POST /payments/{transactionId}/refund` refunds a payment by transaction ID.
 
 #### Request
+
+!>**Note!** The transaction id needs to be sent on `checkout-transaction-id` header as well.
 
 See detailed description from [refund payment request body section](#refund-payment).
 
@@ -769,7 +797,7 @@ The MIT transactions are exempt from the strong customer authentication requirem
 
 If creating an authorization hold, the payment needs to be committed later with a request to the [Commit API](#commit-authorization-hold). The authorization is valid for a maximum of 7 days.
 
-<b>Note!</b> The transaction id needs to be sent on checkout-transaction-id header as well.
+!>**Note!** When charging an existing `hold` the transaction id needs to be sent on `checkout-transaction-id` header as well.
 
 ##### Request
 
@@ -783,7 +811,7 @@ The commit request body schema is the same as the one used for [create payment r
 
 If authorization hold or charge is successful, `HTTP 201` and the `transactionId` of the payment is returned.
 
-When creating CIT authorization holds or direct charges the payment might need a 3DS step-up. In these cases `HTTP 403` along with the `transactionId` and `threeDSecureUrl` is returned. When this happens, the merchant must redirect user to the given `threeDSecureUrl` for secure authorization and further redirect. See documentation [here](#customer-initiated-transactions-cit).
+When creating CIT authorization holds or direct charges the payment might need a 3DS step-up. In these cases `HTTP 403` along with the `transactionId` and `threeDSecureUrl` is returned. When this happens, the merchant must redirect user to the given `threeDSecureUrl` for secure authorization. After authentication, the customer is redirected to your redirect URLs, and your callback URLs are called if they were provided in the request. See documentation [here](#customer-initiated-transactions-cit).
 
 | field           | type   | description                             |
 | --------------- | ------ | --------------------------------------- |
@@ -798,6 +826,8 @@ If authorization hold or charge fails, `HTTP 400` and additional `acquirerRespon
 | status                          | string | Always "error"                                                |
 | acquirerResponseCode            | string | Acquirer response code or empty                               |
 | acquirerResponseCodeDescription | string | Meaningful description of the acquirer response code or empty |
+
+!> **Callback URLs are not called** if the request returns `HTTP 201` (success) or `HTTP 400` (failure).
 
 ##### Retrying failed payments
 
