@@ -1232,7 +1232,7 @@ Error responses contain a `message` field with more detailed information about w
 }
 ```
 
-!> Error messages may change over time, so handle errors based on the HTTP status code and use the message only for logging and troubleshooting.
+!> Error messages may change over time, so handle errors based on the HTTP status code and the structured response fields. For a `403` step-up response in CIT token payments or Klarna, redirect the customer to `threeDSecureUrl` or `stepUpUrl`. Use the message only for logging and troubleshooting.
 
 ## Payloads
 
