@@ -73,7 +73,7 @@ See also code examples of [HMAC calculation in node.js](/examples#hmac-calculati
 
 ### Test credentials
 
-Please note that not all payment methods support testing, so only the payment methods that support testing payments are enabled for these credentials. Provider specific credentials for approving payments can be found from [providers tab](/payment-method-providers#test-credentials). Payments created with test accounts will be removed daily which means older payments cannot be refunded.
+Please note that not all payment methods support testing, so only the payment methods that support testing payments are enabled for these credentials. Provider specific credentials for approving payments can be found from [providers tab](/payment-method-providers#test-credentials). Payments created with test accounts will be removed daily which means older payments cannot be refunded. Requests made with the test credentials are [rate limited](#rate-limiting).
 
 #### Normal merchant account
 
@@ -1011,6 +1011,8 @@ The endpoint supports specifying whether the result will be delivered as a JSON 
 
 A Shop-in-Shop aggregate merchant can also fetch its submerchant's payment report.
 
+Payment report requests are [rate limited](#rate-limiting) per merchant account.
+
 ### Payment report request
 
 `HTTP POST /payments/report` results in a callback containing the payment report.
@@ -1029,10 +1031,11 @@ A Shop-in-Shop aggregate merchant can also fetch its submerchant's payment repor
 
 #### Response
 
-| Status code | Explanation                                      |
-| ----------- | ------------------------------------------------ |
-| 200         | Payment report generation initiated successfully |
-| 400         | Something went wrong                             |
+| Status code | Explanation                                            |
+| ----------- | ------------------------------------------------------ |
+| 200         | Payment report generation initiated successfully       |
+| 400         | Something went wrong                                   |
+| 429         | Too many requests, see [Rate limiting](#rate-limiting) |
 
 #### Callback example
 
@@ -1109,10 +1112,11 @@ Example of the refunditems serialised into CSV
 
 #### Response
 
-| Status code | Explanation                                      |
-| ----------- | ------------------------------------------------ |
-| 200         | Payment report generation initiated successfully |
-| 400         | Something went wrong                             |
+| Status code | Explanation                                            |
+| ----------- | ------------------------------------------------------ |
+| 200         | Payment report generation initiated successfully       |
+| 400         | Something went wrong                                   |
+| 429         | Too many requests, see [Rate limiting](#rate-limiting) |
 
 ## Settlements
 
@@ -1219,6 +1223,21 @@ General API HTTP status codes and what to expect of them.
 | 401  | Unauthorized         | HMAC calculation failed or Merchant has no access to this feature.          |
 | 404  | Not Found            | The requested resource doesn't exist.                                       |
 | 422  | Unprocessable Entity | The requested method is not supported.                                      |
+| 429  | Too Many Requests    | The request was rate limited. See [Rate limiting](#rate-limiting).          |
+
+## Rate limiting
+
+Some requests are rate limited. Payment report requests are limited per merchant account. Requests made with the [test credentials](#test-credentials) are also limited, because the credentials are public.
+
+A request over the limit gets HTTP status `429 Too Many Requests` with an empty body. The response has a `Retry-After` header. It tells how many seconds to wait before sending the request again.
+
+```
+HTTP/2 429
+content-length: 0
+retry-after: 300
+```
+
+Wait at least the time in `Retry-After` before you retry. Requests sent while waiting also count towards the limit.
 
 ## Payloads
 
